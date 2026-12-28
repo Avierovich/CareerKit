@@ -22,8 +22,12 @@ class SetupTest(unittest.TestCase):
         self.root = Path(temp.name).resolve() / "Fictional applicant"
         self.enterContext(patch.dict(os.environ, CAREERKIT_HOME=str(self.root)))
         self.clients = self.enterContext(patch.object(setup, "assistants", return_value=MANUAL))
-        self.run_client = self.enterContext(patch.object(subprocess, "run"))
-        self.start_client = self.enterContext(patch.object(subprocess, "Popen"))
+        # Scope mocks to the wizard. Windows uses the real subprocess module
+        # for platform.system() in the doctor's OS check.
+        launch = self.enterContext(patch.object(setup, "subprocess", spec=subprocess))
+        launch.SubprocessError = subprocess.SubprocessError
+        self.run_client = launch.run
+        self.start_client = launch.Popen
 
     def start(self, *answers, expected=0):
         out = StringIO()
