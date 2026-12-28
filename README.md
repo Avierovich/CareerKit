@@ -8,6 +8,40 @@ CareerKit helps you build a career profile, find relevant jobs, prepare a tailor
 
 [Download CareerKit for Windows and macOS](https://github.com/Avierovich/CareerKit/releases/download/v0.1.0-rc1/CareerKit-0.1.0-rc1.zip) · [Setup instructions](docs/setup.md) · [Privacy guide](docs/privacy.md)
 
+## Agent architecture
+
+Point Codex Desktop and Claude Code at the same private workspace on your computer. You can then start an application in one and pick it up in the other.
+
+```mermaid
+flowchart TB
+    accTitle: CareerKit agent architecture
+    accDescr: Codex Desktop and Claude Code use the same skills and local coordinator. It matches listings to private evidence and checks authorization before an application. Confirmed outcomes return to the workspace. Uncertain results block retries.
+
+    codex["Codex Desktop"] --> skills["12 shared skills"]
+    claude["Claude Code"] --> skills
+    skills --> core
+    sources["Job boards and<br/>employer feeds"] -->|Listings| core
+
+    subgraph device["On your computer"]
+        core["CareerKit coordinator<br/>Match roles and tailor CVs"] <--> records[("Private workspace<br/>Career facts, CVs<br/>and history")]
+        core --> gate{"Evidence, permission<br/>and duplicate checks<br/>passed?"}
+        gate -->|No| hold["Pause for review"]
+    end
+
+    gate -->|Yes| portal["You or your assistant<br/>submit on the job site"]
+    portal -->|Uncertain result| check["Verify before retrying"]
+    portal -->|Verified receipt| records
+
+    classDef primary fill:#17496b,stroke:#378ab4,color:#fff
+    classDef local fill:#11594b,stroke:#39977f,color:#fff
+    class core primary
+    class records local
+```
+
+The local program never clicks Submit. If the employer site times out, both assistants hold that application until you can verify what happened.
+
+[Explore the 12 skills, interview preparation and feedback loop →](docs/architecture.md)
+
 ## Try it in five minutes
 
 1. Extract the full ZIP. Open **this folder**, including its hidden folders, in [Codex Desktop](https://learn.chatgpt.com/docs/app) or [Claude Code](https://code.claude.com/docs/en/setup). You only need one. Use your own signed-in session.
