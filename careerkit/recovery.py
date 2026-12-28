@@ -31,7 +31,11 @@ def pause(db):
 
 
 def reset_access(db):
+    # Keep the local opt-out, not any permissions or arbitrary settings.
+    dismissed = setting(db, "star_prompt", "later") != "later"
     db.execute("DELETE FROM settings")
+    if dismissed:
+        put(db, "star_prompt", "never")
     put(db, "policy", {"mode": "manual", "paused": True, "revision": 1})
     put(db, "release", __version__)
     db.execute("UPDATE attempts SET ticket=NULL, state='held' WHERE state='reserved'")

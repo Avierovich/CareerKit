@@ -1,10 +1,12 @@
-# Release candidate 0.1.0-rc2
+# Release candidate 0.1.0-rc3
 
 This prerelease is a portable skill set with a local program, not a hosted bot. Original work: MIT, @Avierovich. Python and LibreOffice, AI assistants, optional time zone data and search providers are installed separately under their own terms. No provider code, accounts or sessions are included.
 
 ## Evidence so far
 
-The macOS suite passed 66 tests using fictional data, including local LibreOffice conversion, an application with a simulated receipt, migration and the new first-run wizard. The installer tests build a release ZIP, extract it under a path containing spaces and punctuation and run the native launcher. They check cancellation, first use, reopening without overwriting a profile, and incomplete extraction. Other tests cover missing tools, a different database release and local-only onboarding.
+The suite uses fictional data, including local LibreOffice conversion, an application with a simulated receipt, migration and the first-run wizard. The installer tests build a release ZIP, extract it under a path containing spaces and punctuation and run the native launcher. They check cancellation, first use, reopening without overwriting a profile, and incomplete extraction. Other tests cover missing tools, a different database release and local-only onboarding.
+
+The optional GitHub prompt tests use a simulated browser. They verify that only an explicit choice in an interactive session requests the public repository, opting out survives a backup and restore, and only the first verified local submission can return a reminder. No test signs in to GitHub or adds a star.
 
 See the [Windows and macOS installer runs](https://github.com/Avierovich/CareerKit/actions/workflows/installer.yml) for the result on each commit. Runners without Writer or time zone data may skip those optional tests. Launching a script in a test is not a desktop double-click with download warnings, a live assistant session, a visit to a job board or a real application.
 

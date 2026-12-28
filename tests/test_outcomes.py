@@ -48,11 +48,59 @@ class OutcomeTests(unittest.TestCase):
                 self.record(**invalid)
         self.assertEqual(self.report()["unknown"], 1)
         self.assertIsNone(self.report()["interview_rate"])
-        self.assertEqual(self.record()["state"], "submitted")
-        self.assertTrue(self.record()["duplicate"])
+        first = self.record()
+        self.assertEqual(first["state"], "submitted")
+        self.assertIn("star_reminder", first)
+        repeat = self.record()
+        self.assertTrue(repeat["duplicate"])
+        self.assertNotIn("star_reminder", repeat)
         with self.assertRaises(ValueError):
             self.record(detail="Application submitted")
         self.assertEqual(self.report()["unknown"], 0)
+
+    def test_only_first_local_receipt_gets_an_optional_link(self):
+        store.put(self.db, "star_prompt", "later")
+        self.db.execute("""
+            INSERT INTO attempts(job_id,package,state,route,sent_at)
+            VALUES('two','package-2','unknown','auto','2024-01-01T04:00:00+00:00')
+        """)
+        first = self.record(source="Private source")
+        link = "https://github.com/Avierovich/CareerKit"
+        reminder = first.get("star_reminder")
+        self.assertIsInstance(reminder, str)
+        self.assertIn(link, reminder)
+        self.assertNotIn(link + "?", reminder)
+        for private in ("Stage Workshop", "Scenic artist", "portal:1", "Private source"):
+            self.assertNotIn(private, reminder)
+        self.assertNotIn("star_reminder", self.record(ref="copy"))
+        self.assertNotIn("star_reminder", self.record(job_id="two", ref="portal:2"))
+        self.assertNotIn(link, outcomes.tracker(self.db))
+        self.assertEqual(self.report()["applications"], 2)
+
+    def test_star_prompt_preference_suppresses_receipt_reminder(self):
+        self.db.commit()
+        for preference in ("never", "opened"):
+            with self.subTest(preference=preference):
+                store.put(self.db, "star_prompt", preference)
+                receipt = self.record()
+                self.db.rollback()
+                self.assertFalse(receipt["duplicate"])
+                self.assertEqual(receipt["state"], "submitted")
+                self.assertNotIn("star_reminder", receipt)
+
+    def test_imported_history_does_not_prompt_or_consume_first_local_reminder(self):
+        imported = self.record(job_id="two", ref="past", external=True, source="Referral")
+        self.assertNotIn("star_reminder", imported)
+        self.assertNotIn("star_reminder", self.record(job_id="two", ref="another-copy"))
+        self.assertIn("star_reminder", self.record())
+
+    def test_no_star_reminder_on_backfilled_receipt(self):
+        interview = self.record(kind="interview", ref="round:1", detail="Interview scheduled",
+                                stamp="2024-01-07")
+        self.assertNotIn("star_reminder", interview)
+        backfill = self.record()
+        self.assertEqual(backfill["state"], "interview")
+        self.assertNotIn("star_reminder", backfill)
 
     def test_no_regression_milestones_preserved_and_distinct(self):
         self.record(source="Guild", version="portfolio-a")

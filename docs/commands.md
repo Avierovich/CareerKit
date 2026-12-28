@@ -6,6 +6,7 @@ From the extracted project run `python3 -m careerkit ACTION` on macOS or `py -3 
 |---|---|
 | doctor · demo | Check local capabilities; run a disposable fictional example |
 | init · status · export | Initialize once; check for unresolved attempts; refresh local Markdown, CSV and activity log |
+| support.dismiss | Disable the optional GitHub star reminder for this workspace. No input, account access or browser action. |
 | profile.get · profile.set · profile.interview | [Set goals and ask focused questions](evidence.md). Include job_id to prioritize unresolved requirements |
 | fact.add · fact.import · fact.confirm · fact.dispute · fact.expire · fact.list · fact.usable | [Review a claim](evidence.md); use usable, not list, to draft |
 | search.start · search.reserve · search.complete · search.shortlist · search.report | [Source coverage and budgets](discovery.md) |

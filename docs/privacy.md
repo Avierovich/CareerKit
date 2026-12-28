@@ -14,6 +14,12 @@ This is ordinary local storage, not an encrypted vault. Use a private OS account
 
 **Who sees what:** The host AI can process conversation content, tool output and selected sources. Use its own privacy controls. Search connectors should see only public criteria. The opt-in job.fetch reader contacts a public board using its board name, not a candidate profile. Employer forms may autosave. Inspect destinations and disclosures first. The author does not operate an intermediary, account or telemetry service.
 
+## Optional GitHub support
+
+The launcher saves your reminder preference in your private workspace. It survives CareerKit backup and restore. Setup never requests GitHub credentials, adds a star or checks whether you starred the project. Choosing to open GitHub sends your browser to the public repository without any profile or application data in the link.
+
+The README's star count is an image hosted by Shields.io. Viewing the README may load that public image through your viewer or its image proxy. The badge URL contains no user identifier, and setup doesn't fetch the badge.
+
 ## Moving or recovering
 
 1. Stop the host scheduler and pause active assistant work. Use `policy.pause` then `backup`. This leaves the old workspace paused, invalidates live reservations and saves a new **unencrypted private ZIP** in that workspace. Check the result before moving it. Never confuse this with the software release ZIP.

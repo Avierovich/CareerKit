@@ -14,7 +14,7 @@ flowchart LR
 
 ## One-click setup
 
-Download **CareerKit-0.1.0-rc2.zip** from the [release page](https://github.com/Avierovich/CareerKit/releases/tag/v0.1.0-rc2), not GitHub's automatically generated source code archives. If you're upgrading, follow the backup steps below first.
+Download **CareerKit-0.1.0-rc3.zip** from the [release page](https://github.com/Avierovich/CareerKit/releases/tag/v0.1.0-rc3), not GitHub's automatically generated source code archives. If you're upgrading from rc1 or rc2, follow the backup steps below first.
 
 | Computer | Extract first | Double-click inside the extracted folder |
 |---|---|---|
@@ -29,6 +29,16 @@ The setup window checks Python 3.11+, SQLite, both sets of 12 skills and optiona
 - **No AI yet?** Choose **3** when creating a workspace to enter a role, location and language locally. Nothing is saved to your profile until you confirm. Or press Enter to finish. Reopening setup leaves an existing workspace alone.
 
 If your computer blocks an unsigned script, don't disable its protections. Verify the download source and use the manual steps below if permitted. If the launcher can't find an installed Python on Windows, check `py -3 --version` or `python --version` in a new terminal. You can also run `python -m careerkit.setup` with your Python 3.11+ command from the extracted project.
+
+### Optional GitHub star
+
+When you create a workspace interactively, the launcher asks once if you'd like to support CareerKit. This is separate from choosing an assistant. Reopening the launcher won't repeat the question.
+
+- **1 — Open GitHub:** Opens the repository in your browser. Click **Star** there if you want to. No further reminder.
+- **2 or Enter — Maybe later:** Get one text link with the first verified receipt for an application submitted through CareerKit. The reminder doesn't open a browser.
+- **3 — Don't ask again:** Skip the reminder too.
+
+All features work without a star or a GitHub account. Redirected input cannot open the repository.
 
 ## Manual setup: macOS
 

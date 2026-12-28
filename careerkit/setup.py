@@ -6,8 +6,9 @@ import re
 import sqlite3
 import subprocess
 import sys
+import webbrowser
 
-from . import __version__
+from . import REPOSITORY, __version__
 from .__main__ import run
 from .store import PROJECT, SCHEMA, folder, setting
 
@@ -149,6 +150,30 @@ def assistants():
     return {"1": ("Codex Desktop", codex), "2": ("Claude Code", [str(cli)] if cli else None)}
 
 
+def offer_star(root):
+    # Never interpret redirected installer answers as a request to visit GitHub.
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        return
+    print("\nCareerKit is ready! Want to support the project? (Optional)")
+    print("  1. Open GitHub to star CareerKit yourself: " + REPOSITORY)
+    print("  2. Maybe later (one link after your first confirmed application)")
+    print("  3. Don't ask again")
+    choice = ask("Choose 1, 2 or 3 [2]: ")
+    if choice not in ("1", "3"):
+        return
+    try:
+        run("support.dismiss", home=root)
+    except (OSError, sqlite3.Error, ValueError):
+        print("Couldn't save your preference. Run 'python -m careerkit support.dismiss' to retry.")
+    if choice == "1":
+        try:
+            if webbrowser.open_new_tab(REPOSITORY):
+                return
+        except (OSError, webbrowser.Error):
+            pass
+        print("Couldn't open the browser. Optional link: " + REPOSITORY)
+
+
 def guide(root, state, clients):
     print(f"\nOpen this project folder in your assistant (not the private folder):\n{PROJECT}")
     print("Use your own signed-in account. Your provider may process what you share.")
@@ -157,10 +182,12 @@ def guide(root, state, clients):
         print(f"  {key}. {name}: " + ("open" if command else "show manual steps"))
     if state == "new":
         print("  3. Set my goals here without AI")
-    choice = ask("Choose a number or press Enter to finish: ")
+    choice = ask("Choose a number or press Enter to skip: ")
     if choice == "3" and state == "new":
         local_profile(root)
-        choice = ask("Open 1 (Codex), 2 (Claude) or press Enter to finish: ")
+        choice = ask("Open 1 (Codex), 2 (Claude) or press Enter to skip: ")
+    if state == "new":
+        offer_star(root)
     print("\nWhen ready, paste this into your assistant:\n" + PROMPT)
     if os.environ.get("CAREERKIT_HOME"):
         print("Custom location: use the same CAREERKIT_HOME in both assistants. Check it before use.")

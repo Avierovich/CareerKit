@@ -82,13 +82,20 @@ class Journey(unittest.TestCase):
         idx = 0 if tickets[0] else 1
         final = {**self.scope, "owner": "host-" + str(idx + 1), "ticket": tickets[idx],
                  "review_matches": True, "upload_sha256": self.pack["checksums"]["cv_pdf"]}
-        self.assertEqual(self.call("apply.commit", final)["state"], "unknown")
+        attempted = self.call("apply.commit", final)
+        self.assertEqual(attempted["state"], "unknown")
+        self.assertNotIn("star_reminder", attempted)
         self.assertRaises(ValueError, self.call, "apply.commit", final)
         self.assertRaises(ValueError, self.call, "apply.reserve", self.request)
         receipt = {**self.job, "kind": "submitted", "ref": "receipt-1", "verified": True,
                    "detail": "Employer portal confirmed application received"}
-        self.assertEqual(self.call("outcome.record", receipt)["state"], "submitted")
-        self.assertTrue(self.call("outcome.record", receipt)["duplicate"])
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            replies = list(pool.map(lambda _: self.call("outcome.record", receipt), range(2)))
+        self.assertEqual(sum("star_reminder" in r for r in replies), 1)
+        self.assertEqual(sum(r["duplicate"] for r in replies), 1)
+        for reply in replies:
+            self.assertEqual(reply["state"], "submitted")
+            self.assertEqual("star_reminder" in reply, not reply["duplicate"])
         self.assertRaises(ValueError, self.call, "apply.reserve", self.request)
         qa = {**self.job, "cheat_sheet": "Bring design sketches.", "brief": "Fictional water team",
               "qa": [{"question": "Why water?", "answer": "I tested a rainwater model.", "facts": ["design"]}]}
@@ -153,6 +160,7 @@ class Journey(unittest.TestCase):
         self.assertRaises(ValueError, self.call, "apply.check", {**req, "ticket": ticket})
 
     def test_private_move(self):
+        self.call("support.dismiss")
         self.call("apply.commit", self.reserve())
         self.call("policy.set", self.grant)
         snap = self.call("backup")
@@ -169,6 +177,11 @@ class Journey(unittest.TestCase):
         self.assertEqual(self.call("apply.status", self.job)["state"], "unknown")
         self.call("policy.resume", {"confirmed": True})
         self.assertRaises(ValueError, self.call, "apply.reserve", self.request)
+        receipt = self.call("outcome.record", {
+            **self.job, "ref": "restored", "kind": "submitted", "verified": True,
+            "detail": "Application received"})
+        self.assertEqual(receipt["state"], "submitted")
+        self.assertNotIn("star_reminder", receipt)
 
     def test_untrusted_restore_and_wrong_root(self):
         self.assertRaises(ValueError, run, "init", {}, PROJECT / "test-private")

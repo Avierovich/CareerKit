@@ -1,12 +1,14 @@
 # CareerKit
 
+[![Star CareerKit on GitHub](https://img.shields.io/github/stars/Avierovich/CareerKit?style=social)](https://github.com/Avierovich/CareerKit)
+
 **One private job search on your computer. Bring your own Claude Code or Codex Desktop account.**
 
 CareerKit helps you build a career profile, find relevant jobs, prepare a tailored CV, keep track of applications and practise for interviews. Your profession, country, qualifications and pay expectations start blank. The assistant asks about the evidence you choose to provide.
 
-**Release candidate · 0.1.0-rc2 · MIT · @Avierovich.** Check [test coverage and limitations](docs/release.md) before enabling automatic submissions. No web account or key is provided by this project.
+**Release candidate · 0.1.0-rc3 · MIT · @Avierovich.** Check [test coverage and limitations](docs/release.md) before enabling automatic submissions. No web account or key is provided by this project.
 
-[Download CareerKit for Windows and macOS](https://github.com/Avierovich/CareerKit/releases/download/v0.1.0-rc2/CareerKit-0.1.0-rc2.zip) · [Setup instructions](docs/setup.md) · [Privacy guide](docs/privacy.md)
+[Download CareerKit for Windows and macOS](https://github.com/Avierovich/CareerKit/releases/download/v0.1.0-rc3/CareerKit-0.1.0-rc3.zip) · [Setup instructions](docs/setup.md) · [Privacy guide](docs/privacy.md)
 
 ## Start here
 
@@ -14,7 +16,7 @@ CareerKit helps you build a career profile, find relevant jobs, prepare a tailor
 2. Try the offline demo. Press Enter to finish without saving a profile, or type `y` to create a private workspace. No automatic applications or schedules are enabled.
 3. Pick Codex Desktop or Claude Code and use the starter prompt, or choose **3** to enter goals locally without AI. You can skip every question.
 
-Already using rc1? [Back up and restore into a new private folder](docs/privacy.md) before switching versions. The launcher never upgrades an old database in place.
+Already using rc1 or rc2? [Back up and restore into a new private folder](docs/privacy.md) before switching versions. The launcher never upgrades an old database in place.
 
 ## Agent architecture
 

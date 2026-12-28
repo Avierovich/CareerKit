@@ -8,7 +8,8 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 
-from .store import now, one, required
+from . import REPOSITORY
+from .store import now, one, required, setting
 
 
 # A verified host supplies a short affirmative summary, not raw inbox text.
@@ -90,6 +91,19 @@ def _metadata(db, job_id, p):
     return data
 
 
+def _first_local_receipt(db, prior, kind):
+    if (kind != "submitted" or not prior or prior["state"] != "unknown"
+            or prior["route"] not in ("manual", "auto") or not prior["sent_at"]
+            or setting(db, "star_prompt", "later") != "later"):
+        return False
+    # The timeline survives upgrades. Check it in the same writer transaction
+    # as the receipt, before adding this event, including for concurrent hosts.
+    return db.execute("""
+        SELECT 1 FROM timeline t JOIN attempts a ON a.job_id=t.job_id
+        WHERE t.kind='submitted' AND a.route IN ('manual','auto') LIMIT 1
+    """).fetchone() is None
+
+
 def _record(db, p):
     if set(p) - {"job_id", "kind", "ref", "detail", "verified", "stamp",
                  "external", "source", "version"}:
@@ -129,9 +143,14 @@ def _record(db, p):
         INSERT INTO outcome_meta(job_id, source, version) VALUES(?,?,?)
         ON CONFLICT(job_id) DO UPDATE SET source=excluded.source, version=excluded.version
     """, (job_id, meta["source"], meta["version"]))
+    result = {"state": state, "job_id": job_id, "duplicate": False}
+    if _first_local_receipt(db, row, kind):
+        result["star_reminder"] = (
+            "If CareerKit helped, you can star it on GitHub (optional): " + REPOSITORY
+        )
     db.execute("INSERT INTO timeline(job_id,kind,stamp,evidence,ref) VALUES(?,?,?,?,?)",
                (job_id, kind, stamp, detail, ref))
-    return {"state": state, "job_id": job_id, "duplicate": False}
+    return result
 
 
 def _applications(db):

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import __version__, discovery, documents, evidence, recovery, workflow
 from .render import office
-from .store import (atomic, connect, folder, hash_files, now, one, required,
+from .store import (atomic, connect, folder, hash_files, now, one, put, required,
                     setting, uid, PROJECT)
 
 
@@ -25,6 +25,10 @@ def doctor():
 
 
 def execute(db, root, action, p):
+    if action == "support.dismiss" and not p:
+        # Remember suppression only, never whether someone opened GitHub or starred.
+        put(db, "star_prompt", "never")
+        return {"dismissed": True}
     if action in ("init", "status"):
         return {"release": __version__, "initialized": True, "workspace": str(root), "policy": setting(db, "policy"),
                 "scheduled": bool(setting(db, "schedule", {}).get("config")),

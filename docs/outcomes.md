@@ -25,6 +25,13 @@ or reliably classify arbitrary text. Summarize verified evidence from any
 language. Use a traceable private reference, not a token, full message or
 password. Never rewrite ambiguous text to force a match.
 
+On the first verified `submitted` receipt for a local attempt, `outcome.record`
+may include a `star_reminder` link in its reply. Display it only once to the
+applicant, after the result. It is not evidence or part of the application.
+Do not open it automatically, send it to an employer or copy it into records.
+The reminder is optional; run `python -m careerkit support.dismiss` to turn it
+off before the first receipt. Imported history does not trigger it.
+
 | Kind | Example verified detail |
 | --- | --- |
 | `submitted` | Application received |

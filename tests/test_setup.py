@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from careerkit import setup
-from careerkit.store import PROJECT, connect, put
+from careerkit import REPOSITORY, setup
+from careerkit.store import PROJECT, connect, put, setting
 
 
 MANUAL = {"1": ("Codex Desktop", None), "2": ("Claude Code", None)}
@@ -28,13 +28,66 @@ class SetupTest(unittest.TestCase):
         launch.SubprocessError = subprocess.SubprocessError
         self.run_client = launch.run
         self.start_client = launch.Popen
+        self.browser = self.enterContext(patch.object(setup.webbrowser, "open_new_tab"))
 
-    def start(self, *answers, expected=0):
+    def start(self, *answers, expected=0, interactive=False):
         out = StringIO()
-        with patch("builtins.input", side_effect=answers), redirect_stdout(out):
+        out.isatty = lambda: interactive
+        stdin = StringIO()
+        stdin.isatty = lambda: interactive
+        with patch("builtins.input", side_effect=answers), patch("sys.stdin", stdin), redirect_stdout(out):
             code = setup.main()
         self.assertEqual(code, expected, out.getvalue())
         return out.getvalue()
+
+    def preference(self):
+        db = connect(self.root)
+        try:
+            return setting(db, "star_prompt", "later")
+        finally:
+            db.close()
+
+    def test_open_repository_only_on_explicit_choice_after_setup(self):
+        self.assertNotIn("Open GitHub", self.start("n", interactive=True))
+        self.browser.assert_not_called()
+        self.assertIn("Open GitHub", self.start("y", "", "1", interactive=True))
+        self.browser.assert_called_once_with("https://github.com/Avierovich/CareerKit")
+        self.assertEqual(self.preference(), "never")
+        self.assertNotIn("Open GitHub", self.start("", interactive=True))
+        self.browser.assert_called_once()
+
+    def test_redirected_setup_cannot_visit_github(self):
+        self.assertNotIn("Open GitHub", self.start("y", "", "1"))
+        self.browser.assert_not_called()
+
+    def test_maybe_later_and_skipping_never_open_browser(self):
+        for i, answer in enumerate(("2", "", "invalid", EOFError())):
+            with self.subTest(answer=answer):
+                self.root = self.root.parent / f"sample-{i}"
+                with patch.dict(os.environ, CAREERKIT_HOME=str(self.root)):
+                    self.assertIn("Maybe later", self.start("y", "", answer, interactive=True))
+                    self.assertEqual(self.preference(), "later")
+                    self.assertNotIn("Maybe later", self.start("", interactive=True))
+        self.browser.assert_not_called()
+
+    def test_opt_out_survives_backup_and_restore(self):
+        out = self.start("y", "", "3", interactive=True)
+        self.assertIn("Don't ask again", out)
+        self.browser.assert_not_called()
+        self.assertEqual(self.preference(), "never")
+        snapshot = setup.run("backup", home=self.root)
+        self.root = self.root.parent / "restored"
+        setup.run("restore", {"archive": snapshot["backup"], "trusted_local_backup": True}, self.root)
+        self.assertEqual(self.preference(), "never")
+        self.assertTrue(setup.run("status", home=self.root)["policy"]["paused"])
+
+    def test_unavailable_browser_keeps_assistant_choice(self):
+        self.browser.side_effect = setup.webbrowser.Error("unavailable")
+        out = self.start("y", "2", "1", interactive=True)
+        self.browser.assert_called_once_with(REPOSITORY)
+        self.assertIn("Optional link: " + REPOSITORY, out)
+        self.assertIn("code.claude.com", out)
+        self.assertEqual(self.preference(), "never")
 
     def test_opt_in_only(self):
         for answer in ("", "maybe", "n", EOFError()):
