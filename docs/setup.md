@@ -4,14 +4,33 @@
 
 ```mermaid
 flowchart LR
-    Z[Extract full ZIP] --> A[Open project in one assistant]
-    A --> D[Doctor and fictional demo]
-    D --> W[Initialize private workspace]
-    W --> P[Choose sources and confirm facts]
+    Z[Extract full ZIP] --> A[Double-click Start Here]
+    A --> D[Checks and fictional demo]
+    D -->|Opt in| W[Create a private workspace]
+    D -->|Decline| X[Exit without a profile]
+    W --> P[Set goals locally or in an assistant]
     P --> S[Rank first real job]
 ```
 
-## macOS
+## One-click setup
+
+Download **CareerKit-0.1.0-rc2.zip** from the [release page](https://github.com/Avierovich/CareerKit/releases/tag/v0.1.0-rc2), not GitHub's automatically generated source code archives. If you're upgrading, follow the backup steps below first.
+
+| Computer | Extract first | Double-click inside the extracted folder |
+|---|---|---|
+| Mac | Open the ZIP in Finder | `Start Here.command` |
+| Windows | Right-click the ZIP and choose **Extract All** | `Start Here.cmd` |
+
+The setup window checks Python 3.11+, SQLite, both sets of 12 skills and optional LibreOffice. It runs a temporary example that recognizes two links to the same job. If Python is missing, install it using the appropriate link below and reopen Start Here. The launcher doesn't install third-party software, change system settings or need administrator access.
+
+- **Just looking?** Press Enter at the workspace question to stop. The demo uses fictional data and leaves no applicant profile.
+- **First setup:** Check the private path and type `y` to create a database, a Markdown career profile, an application tracker and an activity log. These files are outside the software folder and are not encrypted. To choose a different location, set `CAREERKIT_HOME` to an absolute, empty, private folder outside Git before starting setup. Use that same setting in every assistant session.
+- **Next step:** Choose **1** for Codex Desktop or **2** for Claude Code. Setup checks common installation locations, not your sign-in status. It tries to open the selected client or gives manual instructions. Open the extracted project if prompted and paste the starter prompt yourself. Only share data you're comfortable sending to that provider.
+- **No AI yet?** Choose **3** when creating a workspace to enter a role, location and language locally. Nothing is saved to your profile until you confirm. Or press Enter to finish. Reopening setup leaves an existing workspace alone.
+
+If your computer blocks an unsigned script, don't disable its protections. Verify the download source and use the manual steps below if permitted. If the launcher can't find an installed Python on Windows, check `py -3 --version` or `python --version` in a new terminal. You can also run `python -m careerkit.setup` with your Python 3.11+ command from the extracted project.
+
+## Manual setup: macOS
 
 1. Extract the ZIP in Finder, keeping the hidden folders. Install [Python 3.11 or later](https://www.python.org/downloads/macos/) if needed. Install [LibreOffice with Writer](https://www.libreoffice.org/download/download-libreoffice/) for Word and PDF generation. Launch Writer once yourself.
 2. In Terminal, change to the extracted CareerKit folder. Run the following commands individually, or ask the assistant to do so:
@@ -23,7 +42,7 @@ python3 -m careerkit demo
 
 3. Check both skill counts show 12. For personal use run `python3 -m careerkit init`. The default workspace is `~/Library/Application Support/CareerKit`, outside the software folder. Grant your host access only to intended files and the private workspace if prompted.
 
-## Windows
+## Manual setup: Windows
 
 1. Use **Extract All** to a short local path, not inside OneDrive. Install [Python 3.11 or later](https://www.python.org/downloads/windows/) with the Python launcher and [LibreOffice with Writer](https://www.libreoffice.org/download/download-libreoffice/). Open PowerShell in the extracted folder.
 2. Run individually (use `python` instead of `py -3` if that is the name of your Python 3.11+ install):
@@ -33,7 +52,7 @@ py -3 -m careerkit doctor
 py -3 -m careerkit demo
 ```
 
-3. Windows may not have the local IANA time zone data needed for named time zones. Use UTC or install the optional data with `py -3 -m pip install tzdata` in the same Python environment. For personal use run `py -3 -m careerkit init`. The default is `%LOCALAPPDATA%\\CareerKit`. Use native Python and the same OS account in both clients. A separate Linux subsystem has different paths.
+3. Windows may not have the local IANA time zone data needed for named time zones. Use UTC or install the optional data with `py -3 -m pip install tzdata` in the same Python environment. For personal use run `py -3 -m careerkit init`. The default is `%LOCALAPPDATA%\CareerKit`. Use native Python and the same OS account in both clients. A separate Linux subsystem has different paths.
 
 ## Codex Desktop
 

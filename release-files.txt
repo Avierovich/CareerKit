@@ -22,11 +22,14 @@
 .claude/skills/career-start/SKILL.md
 .claude/skills/career-tailor/SKILL.md
 .claude/skills/career-track/SKILL.md
+.gitattributes
 .gitignore
 AGENTS.md
 CLAUDE.md
 LICENSE
 README.md
+Start Here.cmd
+Start Here.command
 careerkit/__init__.py
 careerkit/__main__.py
 careerkit/discovery.py
@@ -37,6 +40,7 @@ careerkit/outcomes.py
 careerkit/recovery.py
 careerkit/render.py
 careerkit/schedule.py
+careerkit/setup.py
 careerkit/store.py
 careerkit/workflow.py
 docs/applications.md
@@ -60,8 +64,10 @@ tests/test_documents.py
 tests/test_evidence.py
 tests/test_feeds.py
 tests/test_journey.py
+tests/test_launchers.py
 tests/test_outcomes.py
 tests/test_schedule.py
+tests/test_setup.py
 tests/test_workflow.py
 tools/mirror.py
 tools/release.py

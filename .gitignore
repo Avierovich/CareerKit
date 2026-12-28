@@ -1,10 +1,14 @@
 *
 !*/
+!/.gitattributes
 !/.gitignore
+!/.github/workflows/installer.yml
 !/README.md
 !/AGENTS.md
 !/CLAUDE.md
 !/LICENSE
+!/Start Here.command
+!/Start Here.cmd
 !/release-files.txt
 !/.agents/skills/career-*/SKILL.md
 !/.claude/skills/career-*/SKILL.md

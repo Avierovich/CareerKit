@@ -1,17 +1,19 @@
-# Release candidate 0.1.0-rc1
+# Release candidate 0.1.0-rc2
 
 This prerelease is a portable skill set with a local program, not a hosted bot. Original work: MIT, @Avierovich. Python and LibreOffice, AI assistants, optional time zone data and search providers are installed separately under their own terms. No provider code, accounts or sessions are included.
 
 ## Evidence so far
 
-The local macOS run passed 54 automated tests using fictional data. Tests cover conflicting facts, expiry, profession changes, alternate qualifications, posting dates, public-feed parsing with mocked responses, collision handling, pricing limits, Word/PDF export, tampering, policy revocation, simultaneous reservations, lost responses, interview records, outcome history, schedules and migration. A fresh-profile walkthrough of a career change was also performed. The Mac test included a real local LibreOffice conversion and a fictional portal response. It did **not** sign in to job boards, contact employers, use paid search tools, or run each commercial assistant as a live end user.
+The macOS suite passed 66 tests using fictional data, including local LibreOffice conversion, an application with a simulated receipt, migration and the new first-run wizard. The installer tests build a release ZIP, extract it under a path containing spaces and punctuation and run the native launcher. They check cancellation, first use, reopening without overwriting a profile, and incomplete extraction. Other tests cover missing tools, a different database release and local-only onboarding.
+
+See the [Windows and macOS installer runs](https://github.com/Avierovich/CareerKit/actions/workflows/installer.yml) for the result on each commit. Runners without Writer or time zone data may skip those optional tests. Launching a script in a test is not a desktop double-click with download warnings, a live assistant session, a visit to a job board or a real application.
 
 | Environment | Evidence | Still needed before claiming full support |
 |---|---|---|
 | macOS / Codex Desktop | Program tested locally and project skills validated | Fresh-user discovery, account and permitted browser handoff |
 | macOS / Claude Code | Project files matched, independent instruction walkthrough | A real Claude Code project session and browser handoff |
-| Windows / Codex Desktop | Portable paths and setup included | Clean native installation and end-to-end check |
-| Windows / Claude Code | Portable paths and setup included | Clean native installation and end-to-end check |
+| Windows / Codex Desktop | Windows launcher and offline tests in the workflow above | Fresh desktop sign-in, folder selection and browser handoff |
+| Windows / Claude Code | Same launcher with optional Claude handoff | Live terminal session, sign-in and browser handoff |
 
 ## Run locally
 
@@ -28,6 +30,6 @@ For every environment above, extract to a new path and use a new private tempora
 
 ## Prepare a local archive
 
-Run `python tools/release.py --out PATH` with an empty destination outside the source folder. The check uses an explicit allowlist, checks selected text for common signs of private data and verifies the ZIP byte for byte. It does not inspect the identity or history of future commits, prove the absence of secrets, upload anything or authorize publication. Treat the ZIP as a review artifact. Never upload a private backup.
+Run `python tools/release.py --out PATH` with an empty destination outside the source folder. The check uses an explicit allowlist, checks selected text for common signs of private data and verifies the ZIP byte for byte. It sets the Mac launcher's executable bit and the Windows launcher's CRLF line endings. The GitHub test workflow is repository-only. The check does not inspect the identity or history of future commits, prove the absence of secrets, upload anything or authorize publication. Treat the ZIP as a review artifact. Never upload a private backup.
 
 Before any public release, review the archive and its links manually, verify notices and contributor rights, compare the allowlist to the entire Git tree, review every commit and tag, and inspect the platform's automatic source archive before distributing links. Use only the agreed public handle and a verified account noreply address. Do not inherit personal Git history or global author settings. Do not attach application screenshots, diagnostic logs, test workspaces or private records. Confirm permission to publish separately.

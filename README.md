@@ -4,9 +4,17 @@
 
 CareerKit helps you build a career profile, find relevant jobs, prepare a tailored CV, keep track of applications and practise for interviews. Your profession, country, qualifications and pay expectations start blank. The assistant asks about the evidence you choose to provide.
 
-**Release candidate · 0.1.0-rc1 · MIT · @Avierovich.** Check [test coverage and limitations](docs/release.md) before enabling automatic submissions. No web account or key is provided by this project.
+**Release candidate · 0.1.0-rc2 · MIT · @Avierovich.** Check [test coverage and limitations](docs/release.md) before enabling automatic submissions. No web account or key is provided by this project.
 
-[Download CareerKit for Windows and macOS](https://github.com/Avierovich/CareerKit/releases/download/v0.1.0-rc1/CareerKit-0.1.0-rc1.zip) · [Setup instructions](docs/setup.md) · [Privacy guide](docs/privacy.md)
+[Download CareerKit for Windows and macOS](https://github.com/Avierovich/CareerKit/releases/download/v0.1.0-rc2/CareerKit-0.1.0-rc2.zip) · [Setup instructions](docs/setup.md) · [Privacy guide](docs/privacy.md)
+
+## Start here
+
+1. Extract the full ZIP. On **macOS**, double-click `Start Here.command`. On **Windows**, double-click `Start Here.cmd`. You need Python 3.11 or newer. The launcher explains what's missing; it doesn't install other software.
+2. Try the offline demo. Press Enter to finish without saving a profile, or type `y` to create a private workspace. No automatic applications or schedules are enabled.
+3. Pick Codex Desktop or Claude Code and use the starter prompt, or choose **3** to enter goals locally without AI. You can skip every question.
+
+Already using rc1? [Back up and restore into a new private folder](docs/privacy.md) before switching versions. The launcher never upgrades an old database in place.
 
 ## Agent architecture
 
@@ -42,13 +50,11 @@ The local program never clicks Submit. If the employer site times out, both assi
 
 [Explore the 12 skills, interview preparation and feedback loop →](docs/architecture.md)
 
-## Try it in five minutes
+## Your first search
 
-1. Extract the full ZIP. Open **this folder**, including its hidden folders, in [Codex Desktop](https://learn.chatgpt.com/docs/app) or [Claude Code](https://code.claude.com/docs/en/setup). You only need one. Use your own signed-in session.
-2. Ask: **“Read the project instructions and run CareerKit doctor and demo. Don't import my data, use paid tools or apply.”** Python 3.11+ runs the example offline. See [Windows and Mac setup](docs/setup.md) if it's missing.
-3. The example applicant satisfies the design requirement. A preferred CAD skill is unknown. Two different links resolve to one role. The temporary example disappears, leaving your private profile alone.
-4. When ready, say **“Set up my private workspace. Ask about my goals, then help me review the claims from this CV. Keep submissions manual.”** Only provide documents you want that assistant to process.
-5. Try **“Find recent roles in my target market. Explain your coverage, the match and evidence gaps. Don't apply.”** For an application, name the role and the scope. Always inspect your first package.
+Open the extracted project in [Codex Desktop](https://learn.chatgpt.com/docs/app) or [Claude Code](https://code.claude.com/docs/en/setup). You only need one. Sign in yourself and share only documents you want that assistant to process.
+
+Once you've reviewed your profile, try **“Find recent roles in my target market. Explain your coverage, the match and evidence gaps. Don't apply.”** For an application, name the role and the scope. Always inspect your first package.
 
 ## Who pays for AI?
 
