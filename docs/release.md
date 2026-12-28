@@ -1,0 +1,33 @@
+# Release candidate 0.1.0-rc1
+
+This prerelease is a portable skill set with a local program, not a hosted bot. Original work: MIT, @Avierovich. Python and LibreOffice, AI assistants, optional time zone data and search providers are installed separately under their own terms. No provider code, accounts or sessions are included.
+
+## Evidence so far
+
+The local macOS run passed 54 automated tests using fictional data. Tests cover conflicting facts, expiry, profession changes, alternate qualifications, posting dates, public-feed parsing with mocked responses, collision handling, pricing limits, Word/PDF export, tampering, policy revocation, simultaneous reservations, lost responses, interview records, outcome history, schedules and migration. A fresh-profile walkthrough of a career change was also performed. The Mac test included a real local LibreOffice conversion and a fictional portal response. It did **not** sign in to job boards, contact employers, use paid search tools, or run each commercial assistant as a live end user.
+
+| Environment | Evidence | Still needed before claiming full support |
+|---|---|---|
+| macOS / Codex Desktop | Program tested locally and project skills validated | Fresh-user discovery, account and permitted browser handoff |
+| macOS / Claude Code | Project files matched, independent instruction walkthrough | A real Claude Code project session and browser handoff |
+| Windows / Codex Desktop | Portable paths and setup included | Clean native installation and end-to-end check |
+| Windows / Claude Code | Portable paths and setup included | Clean native installation and end-to-end check |
+
+## Run locally
+
+From the project root with Python 3.11+, local LibreOffice Writer and time zone data available, run each command separately. Replace python with your platform's Python command. Poppler is optional for an extra text extraction check. No credentials are needed.
+
+```text
+python tools/mirror.py --check
+python -m unittest discover -s tests -v
+python -m careerkit demo
+python tools/release.py
+```
+
+For every environment above, extract to a new path and use a new private temporary folder outside repositories. Open only one host. Ask it to run doctor, demo and the offline practice in [commands](commands.md). Verify the visible CV, correct task selection, stopping before disclosure and a simulated receipt. Switch hosts on the same computer. Verify the same job and receipt appear and neither attempts to apply. Test with permission to the private folder denied, without browser tools and without a model connection. Report every skip or unavailable capability; never use a real employer to test a submission.
+
+## Prepare a local archive
+
+Run `python tools/release.py --out PATH` with an empty destination outside the source folder. The check uses an explicit allowlist, checks selected text for common signs of private data and verifies the ZIP byte for byte. It does not inspect the identity or history of future commits, prove the absence of secrets, upload anything or authorize publication. Treat the ZIP as a review artifact. Never upload a private backup.
+
+Before any public release, review the archive and its links manually, verify notices and contributor rights, compare the allowlist to the entire Git tree, review every commit and tag, and inspect the platform's automatic source archive before distributing links. Use only the agreed public handle and a verified account noreply address. Do not inherit personal Git history or global author settings. Do not attach application screenshots, diagnostic logs, test workspaces or private records. Confirm permission to publish separately.

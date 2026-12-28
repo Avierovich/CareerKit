@@ -1,0 +1,12 @@
+{
+  "id": "role-1",
+  "company": "Fictional River Works",
+  "title": "Graduate Engineer",
+  "url": "https://board.example.org/jobs/water-1",
+  "aliases": ["https://jobs.example.org/assistant/182"],
+  "description": "Work with a design team on rainwater systems. Project design or fieldwork required. CAD preferred.",
+  "requirements": [
+    {"label": "Design or fieldwork", "required": true, "any_of": ["design", "fieldwork"]},
+    {"label": "CAD", "required": false, "any_of": ["cad"]}
+  ]
+}

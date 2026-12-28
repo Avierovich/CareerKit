@@ -1,0 +1,8 @@
+{
+  "name": "Alex Example",
+  "contact": "alex@example.org",
+  "headline": "Graduate Engineer | Water Systems",
+  "sections": [{"title": "University projects", "facts": ["design"]}],
+  "job_id": "role-1",
+  "answers": {"Relevant work": "A university rainwater collection project."}
+}
